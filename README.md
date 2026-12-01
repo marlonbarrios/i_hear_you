@@ -76,9 +76,31 @@ This app is a small gift to my aunt, a wonderful elder who is having difficulty 
 
 ---
 
-## Install it on a phone (one time)
+## Install it like an app (one time)
 
-The microphone only works on a secure (**https**) web address, so the app has to be online first. Both options below are free.
+The app is online at **https://marlonbarrios.github.io/i_hear_you/**. You can install it so it opens from its own icon, in its own window, with no browser address bar.
+
+### On a phone or tablet
+- **iPhone/iPad:** open the link in **Safari** → tap **Share** → **Add to Home Screen**.
+- **Android:** open the link in **Chrome** → tap **⋮** → **Add to Home screen** (or **Install app**).
+
+The **I Hear You** icon will be on the home screen. Tap it, then tap **Escuchar**.
+
+### As a Chrome app on a computer (Mac, Windows, Chromebook)
+1. Open https://marlonbarrios.github.io/i_hear_you/ in **Chrome**.
+2. Click the **install icon** (a small screen with a down arrow) at the right end of the address bar.
+   If you don't see it, open the **⋮** menu → **Cast, save, and share** → **Install page as app…** (in older versions of Chrome: **⋮** → **Install I Hear You…**).
+3. Click **Install**.
+
+**I Hear You** opens in its own window and shows up like any other app: in the Dock or Launchpad on a Mac, in the Start menu on Windows, and in the launcher on a Chromebook. You can pin it so it's always one click away. To remove it, open the app, click **⋮** at the top of its window, and choose **Uninstall**.
+
+The first time, allow the microphone when Chrome asks.
+
+Microsoft **Edge** can install it the same way: **⋯** menu → **Apps** → **Install this site as an app**.
+
+## Host your own copy
+
+The microphone only works on a secure (**https**) web address, so a copy of the app has to be online. Both options below are free.
 
 **Option A: Netlify Drop (easiest)**
 1. Go to https://app.netlify.com/drop
@@ -90,13 +112,7 @@ The microphone only works on a secure (**https**) web address, so the app has to
 2. Go to *Settings → Pages*, choose the `main` branch, and save.
 3. The link will look like `https://your-username.github.io/repository-name/`.
 
-**Then, on her phone:**
-- **iPhone/iPad:** open the link in **Safari** → tap **Share** → **Add to Home Screen**.
-- **Android:** open the link in **Chrome** → tap **⋮** → **Add to Home screen**.
-
-The **I Hear You** icon will be on her home screen. She taps it, then taps **Escuchar**.
-
-## Try it on a computer
+## Try it locally
 
 ```bash
 cd ~/Desktop/subtitulos && python3 -m http.server 8770
