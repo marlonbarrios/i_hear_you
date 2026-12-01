@@ -13,7 +13,7 @@ Designed and created by [Marlon Barrios Solano](https://marlonbarrios.github.io)
 </p>
 
 - **Free.** It uses the speech recognition built into the browser, so there's no account, API key or subscription.
-- **Light.** It's a single page of about 10 KB with nothing else to download, so it opens instantly, even on a slow connection.
+- **Light.** It's a single page of about 15 KB with nothing else to download, so it opens instantly, even on a slow connection.
 - **Simple.** One big button starts listening, and the words appear in big letters.
 
 ---
