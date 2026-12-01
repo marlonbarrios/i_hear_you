@@ -29,8 +29,8 @@ Tap the green **🎤 Escuchar** button. The first time, the phone or computer as
 Whoever is talking can just talk. The app keeps listening through pauses until you tap **⏹ Parar** (stop).
 
 - **Yellow text** at the bottom is what's being said right now. It can still change as the person keeps talking.
-- **White text** is a finished sentence.
-- **Gray text** is an older sentence.
+- **White text** is the current message.
+- **Gray text** is an older message.
 
 <img src="screenshots/2-listening.jpg" width="260" alt="Live captions while listening">
 
