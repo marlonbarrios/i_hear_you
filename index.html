@@ -24,7 +24,7 @@
   #text p { margin:0 0 .5em; cursor:pointer; border-radius:10px; }
   #text p.old { color:var(--dim); }
   #text p.pinned { color:var(--accent); }
-  #text p.pinned::before { content:"📌 "; font-size:.7em; }
+  #text p.pinned .when::before { content:"📌 "; }
   #interim { color:var(--accent); }
   #hint { color:var(--dim); font-weight:400; font-size:.55em; cursor:default; }
   #hint .brand { color:var(--fg); font-weight:800; font-size:1.6em; }
@@ -45,9 +45,15 @@
   .panel header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; background:var(--bar); border-bottom:1px solid var(--line); }
   .panel h2 { margin:0; font-size:30px; }
   .panel .body { flex:1; overflow-y:auto; padding:16px; }
-  .note { background:var(--card); border-radius:16px; padding:16px 18px; margin-bottom:14px; }
-  .note .t { font-size:calc(var(--size) * .7); font-weight:600; line-height:1.25; }
-  .note .meta { display:flex; justify-content:space-between; align-items:center; margin-top:10px; color:var(--dim); font-size:20px; }
+  #text p .when { display:block; font-size:max(14px, .3em); font-weight:500; color:var(--dim); margin-bottom:2px; }
+  .note { background:var(--card); border-radius:16px; padding:14px 18px 16px; margin-bottom:14px; cursor:pointer; }
+  .note .date { font-size:20px; font-weight:700; color:var(--accent); margin-bottom:8px; }
+  .note .t { font-size:calc(var(--size) * .6); font-weight:600; line-height:1.3;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-line; }
+  .note.open .t { display:block; -webkit-line-clamp:unset; }
+  .note .meta { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; color:var(--dim); font-size:19px; }
+  .note .more { visibility:hidden; }
+  .note.long .more { visibility:visible; }
   .note button { font-size:18px; padding:8px 12px; }
   #empty { color:var(--dim); font-size:26px; }
   #about .body { padding:24px 22px 40px; font-size:24px; line-height:1.5; max-width:720px; margin:0 auto; width:100%; }
@@ -107,11 +113,11 @@
 const T = {
   es: {
     listen:'🎤 Escuchar', stop:'⏹ Parar', saved:'📌 Guardados', about:'ℹ️ Acerca de', close:'✕ Cerrar',
-    hint:'Toca <b>Escuchar</b> y habla. Las palabras aparecerán aquí.<br><small>Se puede hablar en <b>español</b> o en <b>inglés</b>: elige el idioma abajo con <b>ES</b> o <b>EN</b>.</small><br><small>Toca una frase para guardarla 📌</small>',
+    hint:'Toca <b>Escuchar</b> y habla. Las palabras aparecerán aquí.<br><small>Se puede hablar en <b>español</b> o en <b>inglés</b>: elige el idioma abajo con <b>ES</b> o <b>EN</b>.</small><br><small>Toca un mensaje para guardarlo completo 📌</small>',
     noSR:'Este navegador no reconoce voz. Usa <b>Chrome</b> (computadora o Android) o <b>Safari</b> (iPhone).',
     micBlocked:'⚠️ Permite el micrófono para poder escuchar.',
-    pinned:'📌 Guardado', unpinned:'Quitado', empty:'Aún no hay nada guardado.<br>Toca una frase para guardarla.',
-    del:'🗑 Borrar', confirmDel:'¿Borrar esta nota?',
+    pinned:'📌 Mensaje guardado', unpinned:'Quitado', empty:'Aún no hay nada guardado.<br>Toca un mensaje para guardarlo completo.',
+    del:'🗑 Borrar', confirmDel:'¿Borrar este mensaje?', more:'▾ Ver todo', less:'▴ Ver menos',
     designedBy:'Diseñado y creado por', portfolio:'Ver su portafolio →',
     tagline:'Subtítulos en vivo para quien no oye bien.',
     story:'Esta aplicación es un pequeño regalo para mi tía, una mujer mayor maravillosa que está teniendo dificultades para oír. Espero que la ayude a ella y a nuestra familia a comunicarnos, y a seguir compartiendo cuidado y amor.',
@@ -120,11 +126,11 @@ const T = {
   },
   en: {
     listen:'🎤 Listen', stop:'⏹ Stop', saved:'📌 Saved', about:'ℹ️ About', close:'✕ Close',
-    hint:'Tap <b>Listen</b> and speak. The words will appear here.<br><small>You can speak in <b>English</b> or <b>Spanish</b>: pick the language below with <b>EN</b> or <b>ES</b>.</small><br><small>Tap a sentence to save it 📌</small>',
+    hint:'Tap <b>Listen</b> and speak. The words will appear here.<br><small>You can speak in <b>English</b> or <b>Spanish</b>: pick the language below with <b>EN</b> or <b>ES</b>.</small><br><small>Tap a message to save all of it 📌</small>',
     noSR:'This browser can’t recognize speech. Use <b>Chrome</b> (computer or Android) or <b>Safari</b> (iPhone).',
     micBlocked:'⚠️ Allow the microphone so I can listen.',
-    pinned:'📌 Saved', unpinned:'Removed', empty:'Nothing saved yet.<br>Tap a sentence to save it.',
-    del:'🗑 Delete', confirmDel:'Delete this note?',
+    pinned:'📌 Message saved', unpinned:'Removed', empty:'Nothing saved yet.<br>Tap a message to save all of it.',
+    del:'🗑 Delete', confirmDel:'Delete this message?', more:'▾ Show all', less:'▴ Show less',
     designedBy:'Designed and created by', portfolio:'See his portfolio →',
     tagline:'Live captions for people who are hard of hearing.',
     story:'This app is a small gift to my aunt, a wonderful elder who is having difficulty hearing. I hope it helps her and our family communicate, and keep sharing care and love.',
@@ -172,15 +178,36 @@ const applyTheme = () => {
 $('theme').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); };
 
 // ---- Captions ----
+// Speech arrives in short pieces. Pieces with less than GAP ms of silence between
+// them belong to the same message, so a pinned message is everything the person said.
+const GAP = 4000;
+let msg = null, lastAt = 0;
+const fmtTime = d => new Date(d).toLocaleTimeString(langSel.value, { hour:'numeric', minute:'2-digit' });
+const fmtDate = d => new Date(d).toLocaleString(langSel.value, { weekday:'long', day:'numeric', month:'long', year:'numeric', hour:'numeric', minute:'2-digit' });
+const msgText = p => p.querySelector('.msg').textContent;
+
 function addLine(s) {
   s = s.trim(); if (!s) return;
   $('hint')?.remove();
-  textEl.querySelectorAll('p').forEach(p => p.classList.add('old'));
-  const p = document.createElement('p');
-  p.textContent = s.charAt(0).toUpperCase() + s.slice(1);
-  textEl.insertBefore(p, interimEl);
-  const ps = textEl.querySelectorAll('p');           // keep it light: last 60 lines
-  if (ps.length > 60) ps[0].remove();
+  const now = Date.now();
+  if (msg && msg.isConnected && now - lastAt < GAP) {
+    msg.querySelector('.msg').textContent += ' ' + s;
+    if (msg.dataset.id) {                            // already pinned: keep the saved copy whole
+      const n = notes.find(n => n.id === +msg.dataset.id);
+      if (n) { n.text = msgText(msg); saveNotes(); }
+    }
+  } else {
+    textEl.querySelectorAll('p').forEach(p => p.classList.add('old'));
+    msg = document.createElement('p');
+    msg.dataset.at = new Date(now).toISOString();
+    msg.innerHTML = '<small class="when"></small><span class="msg"></span>';
+    msg.querySelector('.when').textContent = fmtTime(now);
+    msg.querySelector('.msg').textContent = s.charAt(0).toUpperCase() + s.slice(1);
+    textEl.insertBefore(msg, interimEl);
+    const ps = textEl.querySelectorAll('p');         // keep it light: last 60 messages
+    if (ps.length > 60) ps[0].remove();
+  }
+  lastAt = now;
   scrollDown();
 }
 const scrollDown = () => textEl.scrollTop = textEl.scrollHeight;
@@ -228,7 +255,7 @@ textEl.addEventListener('click', e => {
     notes = notes.filter(n => n.id !== +p.dataset.id); delete p.dataset.id;
     p.classList.remove('pinned'); toast(t().unpinned);
   } else {
-    const n = { id: Date.now(), text: p.textContent, at: new Date().toISOString() };
+    const n = { id: Date.now(), text: msgText(p), at: p.dataset.at || new Date().toISOString() };
     notes.unshift(n); p.dataset.id = n.id; p.classList.add('pinned'); toast(t().pinned);
   }
   saveNotes();
@@ -239,21 +266,26 @@ function renderBoard() {
   if (!notes.length) { box.innerHTML = `<p id="empty">${L.empty}</p>`; return; }
   for (const n of notes) {
     const d = document.createElement('div'); d.className = 'note';
-    d.innerHTML = '<div class="t"></div><div class="meta"><span></span><button></button></div>';
+    d.innerHTML = '<div class="date"></div><div class="t"></div><div class="meta"><span class="more"></span><button></button></div>';
+    d.querySelector('.date').textContent = '🕒 ' + fmtDate(n.at);
     d.querySelector('.t').textContent = n.text;
-    d.querySelector('span').textContent = new Date(n.at).toLocaleString(langSel.value, { dateStyle:'medium', timeStyle:'short' });
+    const more = d.querySelector('.more'); more.textContent = L.more;
+    d.onclick = () => { if (!d.classList.contains('long')) return;
+      more.textContent = d.classList.toggle('open') ? L.less : L.more; };
     const del = d.querySelector('button'); del.textContent = L.del;
-    del.onclick = () => {
+    del.onclick = e => { e.stopPropagation();
       if (!confirm(L.confirmDel)) return;
       notes = notes.filter(x => x.id !== n.id); saveNotes(); renderBoard();
       textEl.querySelector(`p[data-id="${n.id}"]`)?.classList.remove('pinned');
     };
     box.appendChild(d);
+    const tt = d.querySelector('.t');
+    if (tt.scrollHeight > tt.clientHeight + 2) d.classList.add('long');   // only long messages get "show all"
   }
 }
 
 // ---- Panels and buttons ----
-$('openBoard').onclick = () => { renderBoard(); $('board').classList.add('open'); };
+$('openBoard').onclick = () => { $('board').classList.add('open'); renderBoard(); };   // open first so long messages can be measured
 $('openAbout').onclick = () => $('about').classList.add('open');
 document.querySelectorAll('.panel .close').forEach(b => b.onclick = () => b.closest('.panel').classList.remove('open'));
 go.onclick = () => listening ? stop() : start();

@@ -9,7 +9,7 @@ Designed and created by [Marlon Barrios Solano](https://marlonbarrios.github.io)
 <p>
   <img src="screenshots/1-welcome.jpg" width="200" alt="Welcome screen">
   <img src="screenshots/2-listening.jpg" width="200" alt="Listening: words appear as people speak">
-  <img src="screenshots/4-saved-board.jpg" width="200" alt="Saved sentences board">
+  <img src="screenshots/4-saved-board.jpg" width="200" alt="Saved messages board">
 </p>
 
 - **Free.** It uses the speech recognition built into the browser, so there's no account, API key or subscription.
@@ -34,15 +34,18 @@ Whoever is talking can just talk. The app keeps listening through pauses until y
 
 <img src="screenshots/2-listening.jpg" width="260" alt="Live captions while listening">
 
-### 3. Save important sentences 📌
-Tap any sentence to save it, for example a doctor's appointment or someone's name. It gets a 📌 and turns yellow. Tap it again to un-save it.
+### 3. Save important messages 📌
+Everything someone says without a long pause (about 4 seconds) is grouped into one **message**, with the time it started shown above it. Tap a message to save **all of it**, for example a doctor's appointment with all its details. It gets a 📌 and turns yellow. If the person keeps talking, the saved copy keeps growing until they pause. Tap it again to un-save it.
 
-<img src="screenshots/3-pinned.jpg" width="260" alt="A pinned sentence">
+<img src="screenshots/3-pinned.jpg" width="260" alt="A pinned message">
 
-### 4. See saved sentences
-Tap the **📌** button to open **Guardados** (saved). Every saved sentence is there with the date and time it was said. Tap **🗑 Borrar** to delete one.
+### 4. See saved messages
+Tap the **📌** button to open **Guardados** (saved). Each saved message shows the **day, date and time** it was said, then the first three lines of the message. Tap a message (or **▾ Ver todo** / **Show all**) to open the whole thing, and tap again to close it. Tap **🗑 Borrar** to delete one.
 
-<img src="screenshots/4-saved-board.jpg" width="260" alt="Saved sentences board">
+<p>
+  <img src="screenshots/4-saved-board.jpg" width="240" alt="Saved messages, collapsed">
+  <img src="screenshots/8-saved-expanded.jpg" width="240" alt="A saved message opened in full">
+</p>
 
 ### 5. Make it comfortable
 
@@ -50,7 +53,7 @@ Tap the **📌** button to open **Guardados** (saved). Every saved sentence is t
 |---|---|
 | **A− / A+** | Makes the text smaller or bigger |
 | **☀️ / 🌙** | Switches between dark mode (default) and light mode |
-| **🗑** | Clears the conversation from the screen (saved sentences stay) |
+| **🗑** | Clears the conversation from the screen (saved messages stay) |
 | **ℹ️** | Opens the **About** page |
 | **ES / ES-US / EN** | Language being spoken: Spanish, US Spanish or English. The app understands one language at a time, so pick the one being spoken. **The whole app switches language too:** EN shows every button and page in English, and ES / ES-US in Spanish. |
 
@@ -129,7 +132,7 @@ Then open http://localhost:8770 in **Chrome**.
 | **Works in** | Chrome (computer or Android), Safari (iPhone/iPad), Edge |
 | **Doesn't work in** | Firefox (it has no speech recognition) |
 | **Internet** | Chrome sends the audio to Google to turn it into text, so it needs a connection. Recent iPhones can do some of it on the device. |
-| **Privacy** | Saved sentences stay only on that phone or computer and are never uploaded. Clearing the browser's data erases them. |
+| **Privacy** | Saved messages stay only on that phone or computer and are never uploaded. Clearing the browser's data erases them. |
 | **Screen** | The screen stays on while the app is listening. |
 | **Accuracy** | Works best with one person talking at a time, close to the phone, without much background noise. |
 
