@@ -51,11 +51,28 @@ Tap the **📌** button to open **Guardados** (saved). Every saved sentence is t
 | **A− / A+** | Makes the text smaller or bigger |
 | **☀️ / 🌙** | Switches between dark mode (default) and light mode |
 | **🗑** | Clears the conversation from the screen (saved sentences stay) |
-| **ES / MX / ES-US / EN** | Language being spoken: Spain Spanish, Mexican Spanish, US Spanish, English |
+| **ℹ️** | Opens the **About** page |
+| **ES / MX / ES-US / EN** | Language being spoken: Spain Spanish, Mexican Spanish, US Spanish, English. **The whole app switches language too:** EN shows every button and page in English, and the others in Spanish. |
 
 The app remembers all of these settings.
 
 <img src="screenshots/5-light-mode.jpg" width="260" alt="Light mode">
+
+### 6. About
+Tap **ℹ️** to read who made the app, and why.
+
+<p>
+  <img src="screenshots/7-about-es.jpg" width="240" alt="About page in Spanish">
+  <img src="screenshots/6-about-en.jpg" width="240" alt="About page in English">
+</p>
+
+---
+
+## The story behind it
+
+This app is a small gift to my aunt, a wonderful elder who is having difficulty hearing. I hope it helps her and our family communicate, and keep sharing care and love.
+
+*Marlon Barrios Solano*
 
 ---
 
