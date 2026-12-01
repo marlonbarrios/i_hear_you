@@ -96,7 +96,6 @@
   <button id="openAbout">ℹ️</button>
   <select id="lang">
     <option value="es-ES">ES</option>
-    <option value="es-MX">MX</option>
     <option value="es-US">ES-US</option>
     <option value="en-US">EN</option>
   </select>
@@ -108,7 +107,7 @@
 const T = {
   es: {
     listen:'🎤 Escuchar', stop:'⏹ Parar', saved:'📌 Guardados', about:'ℹ️ Acerca de', close:'✕ Cerrar',
-    hint:'Toca <b>Escuchar</b> y habla. Las palabras aparecerán aquí.<br><small>Toca una frase para guardarla 📌</small>',
+    hint:'Toca <b>Escuchar</b> y habla. Las palabras aparecerán aquí.<br><small>Se puede hablar en <b>español</b> o en <b>inglés</b>: elige el idioma abajo con <b>ES</b> o <b>EN</b>.</small><br><small>Toca una frase para guardarla 📌</small>',
     noSR:'Este navegador no reconoce voz. Usa <b>Chrome</b> (computadora o Android) o <b>Safari</b> (iPhone).',
     micBlocked:'⚠️ Permite el micrófono para poder escuchar.',
     pinned:'📌 Guardado', unpinned:'Quitado', empty:'Aún no hay nada guardado.<br>Toca una frase para guardarla.',
@@ -116,12 +115,12 @@ const T = {
     designedBy:'Diseñado y creado por', portfolio:'Ver su portafolio →',
     tagline:'Subtítulos en vivo para quien no oye bien.',
     story:'Esta aplicación es un pequeño regalo para mi tía, una mujer mayor maravillosa que está teniendo dificultades para oír. Espero que la ayude a ella y a nuestra familia a comunicarnos, y a seguir compartiendo cuidado y amor.',
-    fine:'Gratis y sin cuentas. Usa el reconocimiento de voz del navegador. Las frases guardadas se quedan solo en este dispositivo.',
+    fine:'Funciona en español y en inglés: elige ES o EN según el idioma que se hable. Gratis y sin cuentas. Usa el reconocimiento de voz del navegador. Las frases guardadas se quedan solo en este dispositivo.',
     aria:{ openBoard:'Guardados', theme:'Modo claro u oscuro', smaller:'Letra más pequeña', bigger:'Letra más grande', clear:'Borrar pantalla', openAbout:'Acerca de', lang:'Idioma' }
   },
   en: {
     listen:'🎤 Listen', stop:'⏹ Stop', saved:'📌 Saved', about:'ℹ️ About', close:'✕ Close',
-    hint:'Tap <b>Listen</b> and speak. The words will appear here.<br><small>Tap a sentence to save it 📌</small>',
+    hint:'Tap <b>Listen</b> and speak. The words will appear here.<br><small>You can speak in <b>English</b> or <b>Spanish</b>: pick the language below with <b>EN</b> or <b>ES</b>.</small><br><small>Tap a sentence to save it 📌</small>',
     noSR:'This browser can’t recognize speech. Use <b>Chrome</b> (computer or Android) or <b>Safari</b> (iPhone).',
     micBlocked:'⚠️ Allow the microphone so I can listen.',
     pinned:'📌 Saved', unpinned:'Removed', empty:'Nothing saved yet.<br>Tap a sentence to save it.',
@@ -129,7 +128,7 @@ const T = {
     designedBy:'Designed and created by', portfolio:'See his portfolio →',
     tagline:'Live captions for people who are hard of hearing.',
     story:'This app is a small gift to my aunt, a wonderful elder who is having difficulty hearing. I hope it helps her and our family communicate, and keep sharing care and love.',
-    fine:'Free, no accounts. It uses the browser’s own speech recognition. Saved sentences stay only on this device.',
+    fine:'Works in English and Spanish: choose EN or ES to match the language being spoken. Free, no accounts. It uses the browser’s own speech recognition. Saved sentences stay only on this device.',
     aria:{ openBoard:'Saved', theme:'Light or dark mode', smaller:'Smaller text', bigger:'Bigger text', clear:'Clear screen', openAbout:'About', lang:'Language' }
   }
 };
@@ -143,6 +142,7 @@ let rec, listening = false, wakeLock;
 
 // ---- Language: the speech language also sets the interface language ----
 langSel.value = store.get('lang', 'es-ES');
+if (!langSel.value) langSel.value = 'es-ES';         // e.g. a saved option that no longer exists
 const t = () => T[langSel.value.startsWith('en') ? 'en' : 'es'];
 function applyLang() {
   const L = t();

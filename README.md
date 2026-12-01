@@ -52,7 +52,7 @@ Tap the **📌** button to open **Guardados** (saved). Every saved sentence is t
 | **☀️ / 🌙** | Switches between dark mode (default) and light mode |
 | **🗑** | Clears the conversation from the screen (saved sentences stay) |
 | **ℹ️** | Opens the **About** page |
-| **ES / MX / ES-US / EN** | Language being spoken: Spain Spanish, Mexican Spanish, US Spanish, English. **The whole app switches language too:** EN shows every button and page in English, and the others in Spanish. |
+| **ES / ES-US / EN** | Language being spoken: Spanish, US Spanish or English. The app understands one language at a time, so pick the one being spoken. **The whole app switches language too:** EN shows every button and page in English, and ES / ES-US in Spanish. |
 
 The app remembers all of these settings.
 
