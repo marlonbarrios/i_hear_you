@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="I Hear You">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>I Hear You</title>
+<style>
+  :root { --bg:#000; --fg:#fff; --dim:#9a9a9a; --accent:#ffd400; --bar:#111; --line:#333; --btn:#2a2a2a; --btnfg:#fff; --card:#1a1a1a; --size:56px; color-scheme:dark; }
+  :root[data-theme="light"] { --bg:#fff; --fg:#000; --dim:#6b6b6b; --accent:#9a5b00; --bar:#f0f0f0; --line:#ccc; --btn:#e2e2e2; --btnfg:#000; --card:#f3f3f3; color-scheme:light; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+  body { display:flex; flex-direction:column; }
+  #text { flex:1; overflow-y:auto; padding:24px 20px 40px; font-size:var(--size);
+    line-height:1.25; font-weight:600; word-wrap:break-word; }
+  #text p { margin:0 0 .5em; }
+  #text p.old { color:var(--dim); }
+  #interim { color:var(--accent); }
+  #hint { color:var(--dim); font-weight:400; font-size:.55em; }
+  #hint .brand { font-size:1.6em; }
+  #hint .brand { color:var(--fg); font-weight:800; }
+  .credit { flex-basis:100%; margin:2px 0 0; text-align:center; font-size:15px; color:var(--dim); }
+  .credit a { color:var(--fg); }
+  footer { display:flex; flex-wrap:wrap; gap:8px; padding:12px 12px calc(12px + env(safe-area-inset-bottom));
+    background:var(--bar); border-top:1px solid var(--line); }
+  button, select { font:inherit; font-size:22px; border:0; border-radius:14px; padding:14px 16px;
+    background:var(--btn); color:var(--btnfg); cursor:pointer; }
+  #go { flex:1; color:#fff; font-size:28px; font-weight:700; background:#1f8f3a; }
+  #go.on { background:#b3261e; }
+  select { max-width:110px; }
+  #text p { cursor:pointer; border-radius:10px; }
+  #text p.pinned { color:var(--accent); }
+  #text p.pinned::before { content:"📌 "; font-size:.7em; }
+  #toast { position:fixed; left:50%; top:20px; transform:translateX(-50%); background:#ffd400; color:#000;
+    font-size:24px; font-weight:700; padding:12px 22px; border-radius:14px; opacity:0; transition:opacity .3s; pointer-events:none; }
+  #toast.show { opacity:1; }
+  #board { position:fixed; inset:0; background:var(--bg); display:none; flex-direction:column; z-index:5; }
+  #board.open { display:flex; }
+  #board header { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:var(--bar); border-bottom:1px solid var(--line); }
+  #board h2 { margin:0; font-size:30px; }
+  #notes { flex:1; overflow-y:auto; padding:16px; }
+  .note { background:var(--card); border-radius:16px; padding:16px 18px; margin-bottom:14px; }
+  .note .t { font-size:calc(var(--size) * .7); font-weight:600; line-height:1.25; }
+  .note .meta { display:flex; justify-content:space-between; align-items:center; margin-top:10px; color:var(--dim); font-size:20px; }
+  .note button { font-size:18px; padding:8px 12px; }
+  #empty { color:var(--dim); font-size:26px; }
+  @media (max-width:500px){ button, select { font-size:18px; padding:12px 10px; } #go { font-size:22px; } }
+</style>
+</head>
+<body>
+<div id="text" aria-live="polite">
+  <p id="hint"><span class="brand">I Hear You</span><br>Toca <b>Escuchar</b> y habla. Las palabras aparecerán aquí.<br><small>Toca una frase para guardarla 📌</small></p>
+  <span id="interim"></span>
+</div>
+<div id="toast"></div>
+<div id="board">
+  <header><h2>📌 Guardados</h2><button id="closeBoard">✕ Cerrar</button></header>
+  <div id="notes"></div>
+</div>
+<footer>
+  <button id="go">🎤 Escuchar</button>
+  <button id="openBoard" aria-label="Guardados">📌</button>
+  <button id="theme" aria-label="Modo claro u oscuro">☀️</button>
+  <button id="smaller" aria-label="Letra más pequeña">A−</button>
+  <button id="bigger" aria-label="Letra más grande">A+</button>
+  <button id="clear" aria-label="Borrar">🗑</button>
+  <select id="lang" aria-label="Idioma">
+    <option value="es-ES">ES</option>
+    <option value="es-MX">MX</option>
+    <option value="es-US">ES-US</option>
+    <option value="en-US">EN</option>
+  </select>
+  <p class="credit">I Hear You · Diseño y creación: <a href="https://marlonbarrios.github.io" target="_blank" rel="noopener">Marlon Barrios Solano</a></p>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const textEl = $('text'), interimEl = $('interim'), go = $('go'), langSel = $('lang');
+const store = { get:(k,d)=>{ try { return localStorage.getItem(k) ?? d; } catch { return d; } },
+                set:(k,v)=>{ try { localStorage.setItem(k,v); } catch {} } };
+
+let size = +store.get('size', 56);
+const applySize = () => { document.documentElement.style.setProperty('--size', size + 'px'); store.set('size', size); };
+applySize();
+$('bigger').onclick  = () => { size = Math.min(size + 8, 140); applySize(); };
+$('smaller').onclick = () => { size = Math.max(size - 8, 24);  applySize(); };
+langSel.value = store.get('lang', 'es-ES');
+
+// Light / dark mode (starts dark: easiest to read; remembered)
+let theme = store.get('theme', 'dark');
+const applyTheme = () => {
+  document.documentElement.dataset.theme = theme;
+  $('theme').textContent = theme === 'dark' ? '☀️' : '🌙';
+  document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#000000' : '#ffffff';
+  store.set('theme', theme);
+};
+applyTheme();
+$('theme').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); };
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) {
+  $('hint').innerHTML = 'Este navegador no reconoce voz. Usa <b>Chrome</b> (computadora o Android) o <b>Safari</b> (iPhone).';
+  go.disabled = true;
+}
+
+let rec, listening = false, wakeLock;
+
+function addLine(t) {
+  t = t.trim(); if (!t) return;
+  $('hint')?.remove();
+  textEl.querySelectorAll('p').forEach(p => p.classList.add('old'));
+  const p = document.createElement('p');
+  p.textContent = t.charAt(0).toUpperCase() + t.slice(1);
+  textEl.insertBefore(p, interimEl);
+  const ps = textEl.querySelectorAll('p');           // keep it light: last 60 lines
+  if (ps.length > 60) ps[0].remove();
+  scrollDown();
+}
+const scrollDown = () => textEl.scrollTop = textEl.scrollHeight;
+
+function start() {
+  rec = new SR();
+  rec.lang = langSel.value;
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.onresult = e => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i];
+      if (r.isFinal) addLine(r[0].transcript); else interim += r[0].transcript;
+    }
+    interimEl.textContent = interim;
+    scrollDown();
+  };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+      addLine('⚠️ Permite el micrófono para poder escuchar.'); stop();
+    }
+  };
+  rec.onend = () => { if (listening) setTimeout(() => { try { rec.start(); } catch {} }, 250); }; // keep going after silences
+  rec.start();
+  listening = true;
+  go.textContent = '⏹ Parar'; go.classList.add('on');
+  navigator.wakeLock?.request('screen').then(l => wakeLock = l).catch(() => {});
+}
+function stop() {
+  listening = false;
+  try { rec?.stop(); } catch {}
+  interimEl.textContent = '';
+  go.textContent = '🎤 Escuchar'; go.classList.remove('on');
+  wakeLock?.release().catch(() => {}); wakeLock = null;
+}
+
+// ---- Pinned board: tap a line to save it; kept on this device ----
+let notes = [];
+try { notes = JSON.parse(store.get('notes', '[]')) || []; } catch { notes = []; }
+const saveNotes = () => store.set('notes', JSON.stringify(notes));
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1400); }
+
+textEl.addEventListener('click', e => {
+  const p = e.target.closest('p'); if (!p || p.id === 'hint') return;
+  if (p.dataset.id) {                                  // tap again = unpin
+    notes = notes.filter(n => n.id !== +p.dataset.id); delete p.dataset.id;
+    p.classList.remove('pinned'); toast('Quitado');
+  } else {
+    const n = { id: Date.now(), text: p.textContent, at: new Date().toISOString() };
+    notes.unshift(n); p.dataset.id = n.id; p.classList.add('pinned'); toast('📌 Guardado');
+  }
+  saveNotes();
+});
+
+function renderBoard() {
+  const box = $('notes'); box.innerHTML = '';
+  if (!notes.length) { box.innerHTML = '<p id="empty">Aún no hay nada guardado.<br>Toca una frase para guardarla.</p>'; return; }
+  for (const n of notes) {
+    const d = document.createElement('div'); d.className = 'note';
+    const when = new Date(n.at).toLocaleString(langSel.value, { dateStyle:'medium', timeStyle:'short' });
+    d.innerHTML = '<div class="t"></div><div class="meta"><span></span><button>🗑 Borrar</button></div>';
+    d.querySelector('.t').textContent = n.text;
+    d.querySelector('span').textContent = when;
+    d.querySelector('button').onclick = () => {
+      if (!confirm('¿Borrar esta nota?')) return;
+      notes = notes.filter(x => x.id !== n.id); saveNotes(); renderBoard();
+      textEl.querySelector(`p[data-id="${n.id}"]`)?.classList.remove('pinned');
+    };
+    box.appendChild(d);
+  }
+}
+$('openBoard').onclick = () => { renderBoard(); $('board').classList.add('open'); };
+$('closeBoard').onclick = () => $('board').classList.remove('open');
+
+go.onclick = () => listening ? stop() : start();
+$('clear').onclick = () => { textEl.querySelectorAll('p').forEach(p => p.remove()); interimEl.textContent = ''; };
+langSel.onchange = () => { store.set('lang', langSel.value); if (listening) { stop(); start(); } };
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && listening) navigator.wakeLock?.request('screen').then(l => wakeLock = l).catch(() => {});
+});
+</script>
+</body>
+</html>

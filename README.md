@@ -1,0 +1,118 @@
+# I Hear You
+
+**Live captions for people who are hard of hearing.** You open it, tap one button, and whatever anyone says shows up as very large text on the screen.
+
+Designed and created by [Marlon Barrios Solano](https://marlonbarrios.github.io).
+
+<p>
+  <img src="screenshots/1-welcome.jpg" width="200" alt="Welcome screen">
+  <img src="screenshots/2-listening.jpg" width="200" alt="Listening: words appear as people speak">
+  <img src="screenshots/4-saved-board.jpg" width="200" alt="Saved sentences board">
+</p>
+
+- **Free.** It uses the speech recognition built into the browser, so there's no account, API key or subscription.
+- **Light.** It's a single page of about 10 KB with nothing else to download, so it opens instantly, even on a slow connection.
+- **Simple.** One big button starts listening, and the words appear in big letters.
+
+---
+
+## How to use it
+
+### 1. Start listening
+Tap the green **🎤 Escuchar** button. The first time, the phone or computer asks for permission to use the microphone. Tap **Allow**.
+
+<img src="screenshots/1-welcome.jpg" width="260" alt="Welcome screen">
+
+### 2. Read what people say
+Whoever is talking can just talk. The app keeps listening through pauses until you tap **⏹ Parar** (stop).
+
+- **Yellow text** at the bottom is what's being said right now. It can still change as the person keeps talking.
+- **White text** is a finished sentence.
+- **Gray text** is an older sentence.
+
+<img src="screenshots/2-listening.jpg" width="260" alt="Live captions while listening">
+
+### 3. Save important sentences 📌
+Tap any sentence to save it, for example a doctor's appointment or someone's name. It gets a 📌 and turns yellow. Tap it again to un-save it.
+
+<img src="screenshots/3-pinned.jpg" width="260" alt="A pinned sentence">
+
+### 4. See saved sentences
+Tap the **📌** button to open **Guardados** (saved). Every saved sentence is there with the date and time it was said. Tap **🗑 Borrar** to delete one.
+
+<img src="screenshots/4-saved-board.jpg" width="260" alt="Saved sentences board">
+
+### 5. Make it comfortable
+
+| Button | What it does |
+|---|---|
+| **A− / A+** | Makes the text smaller or bigger |
+| **☀️ / 🌙** | Switches between dark mode (default) and light mode |
+| **🗑** | Clears the conversation from the screen (saved sentences stay) |
+| **ES / MX / ES-US / EN** | Language being spoken: Spain Spanish, Mexican Spanish, US Spanish, English |
+
+The app remembers all of these settings.
+
+<img src="screenshots/5-light-mode.jpg" width="260" alt="Light mode">
+
+---
+
+## Install it on a phone (one time)
+
+The microphone only works on a secure (**https**) web address, so the app has to be online first. Both options below are free.
+
+**Option A: Netlify Drop (easiest)**
+1. Go to https://app.netlify.com/drop
+2. Drag this whole folder onto the page.
+3. You'll get a link like `https://something.netlify.app`. Create a free account if you want the link to stay up.
+
+**Option B: GitHub Pages**
+1. Put this folder in a GitHub repository.
+2. Go to *Settings → Pages*, choose the `main` branch, and save.
+3. The link will look like `https://your-username.github.io/repository-name/`.
+
+**Then, on her phone:**
+- **iPhone/iPad:** open the link in **Safari** → tap **Share** → **Add to Home Screen**.
+- **Android:** open the link in **Chrome** → tap **⋮** → **Add to Home screen**.
+
+The **I Hear You** icon will be on her home screen. She taps it, then taps **Escuchar**.
+
+## Try it on a computer
+
+```bash
+cd ~/Desktop/subtitulos && python3 -m http.server 8770
+```
+
+Then open http://localhost:8770 in **Chrome**.
+
+---
+
+## Good to know
+
+| | |
+|---|---|
+| **Works in** | Chrome (computer or Android), Safari (iPhone/iPad), Edge |
+| **Doesn't work in** | Firefox (it has no speech recognition) |
+| **Internet** | Chrome sends the audio to Google to turn it into text, so it needs a connection. Recent iPhones can do some of it on the device. |
+| **Privacy** | Saved sentences stay only on that phone or computer and are never uploaded. Clearing the browser's data erases them. |
+| **Screen** | The screen stays on while the app is listening. |
+| **Accuracy** | Works best with one person talking at a time, close to the phone, without much background noise. |
+
+### Tips
+- Put the phone on the table between her and the person talking, with the microphone side facing them.
+- If the words stop appearing, tap **Parar**, then **Escuchar** again.
+- If it shows a "permite el micrófono" (allow the microphone) message, turn on microphone access for the browser in the phone's settings.
+
+## Files
+
+```
+index.html            the whole app (HTML + CSS + JavaScript)
+manifest.webmanifest  lets it be installed like an app
+icon.svg              home-screen icon
+screenshots/          images for this README
+LICENSE               MIT license
+```
+
+## License
+
+[MIT](LICENSE) © 2026 [Marlon Barrios Solano](https://marlonbarrios.github.io)
