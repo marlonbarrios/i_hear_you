@@ -4,6 +4,8 @@
 
 Designed and created by [Marlon Barrios Solano](https://marlonbarrios.github.io).
 
+### ▶️ Open the app: **https://marlonbarrios.github.io/i_hear_you/**
+
 <p>
   <img src="screenshots/1-welcome.jpg" width="200" alt="Welcome screen">
   <img src="screenshots/2-listening.jpg" width="200" alt="Listening: words appear as people speak">
